@@ -89,6 +89,8 @@ export type UiPrefs = {
   favorites?: Record<string, string>[];
   /** Visões pessoais de cada lista (VS1, `lib/list-views.ts`): { <id da lista>: ListView[] } */
   list_views?: Record<string, Json>;
+  /** Clima (V18, WX2): cidade, unidades e onde mostrar; lido por `readWeatherPrefs` (lib/weather.ts) */
+  weather?: Json;
   /** Registro do treino (AC4): unidade de carga e escala de esforço */
   gym?: {
     unit?: WeightUnit;

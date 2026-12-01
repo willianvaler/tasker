@@ -34,6 +34,7 @@ import { ScreenHeader } from '@/components/screen-header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { SectionLabel } from '@/components/ui/section-label';
+import { WeatherSettings } from '@/components/weather/weather-settings';
 import { Text } from '@/components/ui/text';
 import { useProfile, useUpdateProfile, type Profile } from '@/lib/queries/profile';
 import { signOutHere } from '@/lib/sign-out';
@@ -138,6 +139,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
         <GymToggle />
         <WellnessGymToggle />
         <GameLevelSettings />
+        <WeatherSettings />
       </Group>
 
       <Group title={t('settings.navigation')}>

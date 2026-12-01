@@ -113,6 +113,11 @@ export default function AppLayout() {
                 name="modos"
                 options={{ presentation: 'transparentModal', animation: 'none' }}
               />
+              {/* Clima (V18): previsão e busca de cidade, o mesmo painel */}
+              <Stack.Screen
+                name="clima"
+                options={{ presentation: 'transparentModal', animation: 'none' }}
+              />
               <Stack.Screen
                 name="capture"
                 options={{ presentation: 'transparentModal', animation: 'fade' }}

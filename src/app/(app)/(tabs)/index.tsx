@@ -20,6 +20,7 @@ import { IconButton } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SectionLabel } from '@/components/ui/section-label';
 import { Text } from '@/components/ui/text';
+import { WeatherInvite } from '@/components/weather/weather-invite';
 import { cn } from '@/lib/cn';
 import { formatShortDate } from '@/lib/parser/dates';
 import { useToday } from '@/lib/queries/profile';
@@ -133,6 +134,8 @@ export default function TodayScreen() {
             }
           />
           <ReviewPrompt />
+          {/* Clima (V18, WX2): o convite para escolher a cidade, uma vez só */}
+          <WeatherInvite />
           {/* Sem Meu dia, a sugestão seria só a primeira linha da lista: não repete (A4) */}
           <NextActionCard tasks={[...overdue, ...dueToday]} today={today} onlyWithMyDay />
           <QuickAdd
