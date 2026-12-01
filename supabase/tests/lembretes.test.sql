@@ -41,8 +41,8 @@ select is((select reminded_at from public.tasks where title = 'Ligar'), null::ti
   'mudar a hora rearma o lembrete');
 -- Feed do calendário: com horário, evento com hora (em UTC, 30 min)
 insert into public.calendar_feeds (user_id, token) values ('11111111-1111-1111-1111-111111111111', repeat('a', 32));
-update public.tasks set due_date = '2026-12-01', due_time = '15:00' where title = 'Depois';
-select ok(public.calendar_ics(repeat('a', 32)) like '%DTSTART:20261201T180000Z%', 'feed leva o horário em UTC');
+update public.tasks set due_date = '2030-12-03', due_time = '15:00' where title = 'Depois';
+select ok(public.calendar_ics(repeat('a', 32)) like '%DTSTART:20301203T180000Z%', 'feed leva o horário em UTC');
 update public.tasks set status = 'done' where title = 'Ligar';
 select is(public.send_task_reminders(), 0, 'concluída não avisa');
 
