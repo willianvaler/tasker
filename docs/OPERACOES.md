@@ -140,6 +140,10 @@ npx supabase stop && npx supabase start   # os dados ficam; o app fica fora por 
 
 Sem chave, a função responde "a leitura de fotos ainda não foi ligada no servidor". Neste PC de desenvolvimento o arquivo tem `PHOTO_READER=fake` (leitura de exemplo, usada pelos testes E2E). Cada leitura fica em `public.photo_reads` (quem, quando, deu certo ou não); o limite é `public.photo_read_limit()` (100 por mês, provisório). Plano gratuito do Gemini: poucas leituras por minuto e por dia (veja em aistudio.google.com/rate-limit); quando estoura, o app diz "ocupado, tente em um minuto". Para trocar por um plano pago, basta ativar o faturamento na mesma chave. A foto da nota fica no bucket privado `receipts` (o backup do Storage acima vale para ele também).
 
+## Clima (Open-Meteo, V18)
+
+A Edge Function `weather` busca a previsão e a cidade no Open-Meteo, **sem chave** (uso gratuito, só não comercial: antes de cobrar plano ou exibir anúncio, ver o V18-2 no `PENDENTES.md`). O provedor vem de `WEATHER_PROVIDER` em `supabase/functions/.env`: vazio ou `open-meteo` no servidor; `fake` neste PC (previsão fixa, usada pelos testes E2E). Cada grade de 0,1° fica 2 h em `public.weather_cache` e as chamadas ao provedor são contadas por hora em `public.weather_usage` (teto de 8 mil por dia e 4 mil por hora, `weather_budget_take`); passou do teto, a função devolve a última previsão marcada como antiga. A limpeza (`weather_cleanup`, pg_cron às 4h17) apaga o que tem mais de 2 dias. O `serve.mjs` limita a 60 pedidos por minuto por IP. Para ver o gasto do dia: `select sum(calls) from public.weather_usage where hour >= date_trunc('day', now());`.
+
 ## APK do Android (fora da loja)
 
 `npm run apk` compila o último commit (numa cópia à parte, `~/.cache/questlist-apk-src`, para nada editado no meio entrar no build) e publica `downloads/questlist.apk` + `downloads/apk.json`, que o `scripts/serve.mjs` entrega em `https://questlist.wavdev.org/downloads/`. O Perfil (na web e no Android) mostra o botão de baixar ou o aviso de versão nova. Não precisa de deploy nem de reiniciar nada: o servidor lê a pasta a cada pedido.

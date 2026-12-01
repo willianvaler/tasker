@@ -9,8 +9,9 @@ import net from 'node:net';
 import { extname, join, normalize } from 'node:path';
 
 import { createHookHandler } from './hooks.mjs';
-import { AUTOMATION_LINK, BOOKING_WRITES, createLimiter } from './rate-limit.mjs';
+import { AUTOMATION_LINK, BOOKING_WRITES, createLimiter, WEATHER } from './rate-limit.mjs';
 import { checkSupabase, PUBLISHABLE } from './supabase-gate.mjs';
+import { canonicalPath } from './url-path.mjs';
 
 // Portas do ambiente (D178): a produção usa os padrões; alpha e lab trocam pelo .ambiente.local
 const PORT = Number(process.env.PORT ?? process.env.WEB_PORT ?? 8081);
@@ -254,6 +255,8 @@ async function guarded(target, req) {
 const bookingLimiter = createLimiter({ max: 10, windowMs: 10 * 60_000 });
 // Link de automação (CT4): 30 por minuto por IP
 const linkLimiter = createLimiter({ max: 30, windowMs: 60_000 });
+// Clima (V18): 60 por minuto por IP
+const weatherLimiter = createLimiter({ max: 60, windowMs: 60_000 });
 
 // Webhook de entrada (AU9): o banco decide; daqui, limite, tamanho e a resposta sempre igual
 const serveHook = createHookHandler({
@@ -287,17 +290,26 @@ const server = http.createServer((req, res) => {
     return res.end('Origem não permitida');
   }
   if (req.url === '/csp-report' && req.method === 'POST') return cspReport(req, res);
+  // Os limitadores olham o caminho decodificado (S2); caminho que não decodifica, o portão recusa
+  const route = canonicalPath(req.url) ?? req.url;
   // Agenda (AG2): reservar, remarcar e cancelar sem conta, até 10 a cada 10 min por IP
-  if (req.method === 'POST' && BOOKING_WRITES.test(req.url)) {
+  if (req.method === 'POST' && BOOKING_WRITES.test(route)) {
     const who = req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '?';
     if (!bookingLimiter.hit(String(who))) {
       res.writeHead(429, { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '600' });
       return res.end('Pedidos demais: tente de novo em alguns minutos');
     }
   }
-  if (req.method === 'POST' && AUTOMATION_LINK.test(req.url)) {
+  if (req.method === 'POST' && AUTOMATION_LINK.test(route)) {
     const who = req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '?';
     if (!linkLimiter.hit(String(who))) {
+      res.writeHead(429, { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60' });
+      return res.end('Pedidos demais: tente de novo em um minuto');
+    }
+  }
+  if (req.method === 'POST' && WEATHER.test(route)) {
+    const who = req.headers['cf-connecting-ip'] ?? req.socket.remoteAddress ?? '?';
+    if (!weatherLimiter.hit(String(who))) {
       res.writeHead(429, { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '60' });
       return res.end('Pedidos demais: tente de novo em um minuto');
     }

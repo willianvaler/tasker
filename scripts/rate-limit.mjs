@@ -30,3 +30,6 @@ export const BOOKING_WRITES =
 /** Abrir e executar o link de uma automação (QR e NFC, CT4): pedem login, mas o token é sondável. */
 export const AUTOMATION_LINK =
   /^\/supabase\/rest\/v1\/rpc\/automation_link_(open|fire)(?:\?|$)/;
+
+/** Clima (V18, WX1): a função `weather` pede login; 60 por minuto por IP (V18-5). */
+export const WEATHER = /^\/supabase\/functions\/v1\/weather$/;

@@ -12,10 +12,12 @@ import { createPublicKey, verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { canonicalPath } from './url-path.mjs';
+
 const AUTH = `http://127.0.0.1:${process.env.SUPABASE_API_PORT ?? 54321}/auth/v1/.well-known/jwks.json`;
 const ALLOWED = ['/auth/v1/', '/rest/v1/', '/realtime/v1/', '/storage/v1/'];
-// Edge Functions que o app chama (V9: leitura de foto); só com login de verdade
-const FUNCTIONS = ['/functions/v1/read-photo'];
+// Edge Functions que o app chama (V9: leitura de foto; V18: clima); só com login de verdade
+export const FUNCTIONS = ['/functions/v1/read-photo', '/functions/v1/weather'];
 // O webhook de entrada (AU9) só pelo /hooks/<token> do serve.mjs, com o limite de pedidos
 const BLOCKED = ['/auth/v1/admin', '/rest/v1/rpc/automation_hook_fire'];
 const ROLES = new Set(['authenticated', 'anon']);
@@ -95,7 +97,9 @@ async function validUserToken(token) {
  */
 export async function checkSupabase(path, headers) {
   const url = new URL(path, 'http://x');
-  const route = url.pathname;
+  // Rotas comparadas já decodificadas (S2): `%61dmin` não escapa do bloqueio
+  const route = canonicalPath(path);
+  if (route === null) return [400, 'caminho inválido'];
   const fn = FUNCTIONS.includes(route);
   if (
     (!fn && !ALLOWED.some((p) => route.startsWith(p))) ||
