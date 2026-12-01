@@ -539,6 +539,16 @@ Pedido do dono em 22/10: "o app tem muitas funcionalidades, mas muitas ficam esc
 - [x] **AV4** Avaliação de UX, passo 4 (D379): nome dos botões de ícone ao parar o mouse (o `title` do `IconButton`, M2) e, no editor de blocos, link e imagem só no Inserir; a dica da captura vira o placeholder com o foco, em texto comum (M3); gatilhos das automações em grupos (Tarefas, Tempo, Anotações, Jogo, De fora; `grupoDoGatilho`, M6); uso da hora só perto do limite e Funções dos processos atrás de Avançado (M11). `automacoes-editor` e `automacoes-motor` esperam com `waitForSync`; Ajuda nos 3 idiomas
 - [x] **R4** Organização (D380, §4 de `docs/AVALIACAO_UX.md`, aceita pelo dono em 25/11): uma árvore só de pastas na barra lateral e na tela Pastas, com os projetos dentro (o ícone diferencia) e as anotações de cada pasta junto das listas; **Projeto** vira uma chave do diálogo da pasta da raiz (`folders.kind`, que o banco já tinha); Hábitos, Bem-estar e Pessoas saem dos atalhos fixos da barra lateral para o Mais. E2E em `projetos-hub.spec.ts` e `ux-tour.spec.ts`; Ajuda nos 3 idiomas. A lista como "visão" da pasta (item 3 do §4) fica para depois
 
+## ESCOPO_V18 — clima: painel na Hoje e previsão ao planejar (pedido do dono em 01/12; provedor Open-Meteo, dono; o resto com os padrões, D393)
+
+- [x] **WX0** Spike do provedor e do cache (D393, `docs/SPIKE_CLIMA.md`): pedido real do servidor ao Open-Meteo (0,5 s, 4,3 KB; `forecast_days=16` e `forecast_hours=48` combinam), busca de cidade com e sem acento, conta de volume (cerca de 660 grades no teto de 8 mil por dia), cache no aparelho pelo cache já salvo do TanStack, `tasks.meta` gravado inteiro com espalhamento; o portão ainda comparava o caminho codificado (S2), corrigido junto do WX1. Fixtures em `supabase/functions/_shared/weather/fixtures/`. Pendente do dono: a comparação de 7 dias com o app de clima dele
+- [ ] **WX1** Função `weather`, cache, guarda de orçamento e portão
+- [ ] **WX2** Cidade e preferências
+- [ ] **WX3** Painel na Hoje e folha de detalhe
+- [ ] **WX4** Previsão ao planejar
+- [ ] **WX5** Ajuda, idiomas, privacidade e atribuição
+- [ ] **WX6** Testes e aceite no aparelho
+
 ## ESCOPO v1 — backlog (§11)
 
 - [x] **C1** Calendário: tela `/calendario` (mês e semana, tarefas com data de todas as pastas e projetos, recorrentes em todos os dias, página de treino como um item por dia que abre a página, hábitos fora), na barra lateral, no Início ("Próximos 7 dias"), na paleta e em `G C`; feed .ics com link secreto por pessoa (`calendar_feeds`, `calendar_feed_link`/`calendar_feed_off`, `calendar_ics` montado no banco com RRULE) servido pelo `serve.mjs` em `/calendario/<token>.ics` e botão "Adicionar ao Google Agenda"; pgTAP, E2E `e2e/calendario.spec.ts` e Ajuda nos 3 idiomas (D185). A API do Google (OAuth, mão dupla) fica para depois, se o atraso do feed incomodar

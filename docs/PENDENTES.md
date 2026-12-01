@@ -25,6 +25,7 @@ Fora do fechamento: AC7.4 (desligado por padrão, e o resto vai com o V7), AC12.
 | V3 | §6 itens C | Lembrete por local, notas colaborativas (CRDT), webhooks e API (feitos em 04/11: importar do Habitica e do Todoist, PC1; dependência entre projetos, PC2; Gantt editável, PC3) | backlog | — |
 | **V4** | T1 | Planos e assinaturas (modelo): tudo grátis por enquanto, pago no futuro com founder (V4-5) | depois | — |
 | V4 | T2 | Pagamento: primeiro pelas lojas (Google Play e App Store); depois, uma plataforma aberta ou sem taxa para cartão e Pix, com assinatura anual | depois (V4-6 decidido 20/10) | contas das lojas (dono) |
+| V4 | V18-2 | Clima: antes de cobrar plano ou exibir anúncio, trocar para o plano comercial do Open-Meteo ou outro provedor (o uso gratuito é só não comercial) | a confirmar | dono |
 | **Dono** | CD14 | Trocar o leitor da foto de uma lista (a nota já é lida pelo Tesseract, D254; lista escrita à mão o Tesseract não lê bem) | depois (pedido do dono, 20/10) | escolher o serviço |
 | **V5** | §1.1 | Tela de bloqueio: conferir num celular com Android 16 QPR1 a atualização ao vivo (chip e cartão fixo, D284); iPhone com Live Activity (`expo-widgets`) | parcial | aparelho do dono, build de iOS |
 | V5 | §4 | LGPD: e-mail do encarregado na política e revisão do texto por advogado (o resto foi feito, D213) | pendente | provedor de e-mail (V5-3), dono |
@@ -51,6 +52,8 @@ Fora do fechamento: AC7.4 (desligado por padrão, e o resto vai com o V7), AC12.
 | V15 | CT5 | Testar duas receitas do guia em apps reais (Automate e Rotinas da Samsung ou MacroDroid), roteiro em `docs/TESTES_MANUAIS_V15.md` | parcial | aparelho do dono |
 | V15 | CT0 (e CT1 a CT3, CP3) | Spike de contexto no aparelho: geofence, Wi-Fi, bateria, widgets, orçamento de bateria | pendente | aparelho do dono |
 | V15 | V15-14 | Confirmar a API pública com tokens (IG2, IG3, IG1-B): muda o V11 §9. A IA (V15-16) foi respondida: Gemini do servidor, nada local (D363) | pendente | dono |
+| **V18** | WX1 a WX6 | Clima: função `weather` (cache, guarda e portão), cidade, painel na Hoje, previsão ao planejar, Ajuda e privacidade, testes. WX0 feito em 01/12 (D393, `docs/SPIKE_CLIMA.md`) | em andamento | — |
+| V18 | WX0 (item 6) | Comparar a previsão por 7 dias com o app de clima que o dono já usa, na cidade dele | pendente | dono |
 | **V16** | ED1 | Mandar o corpus de anotações reais (`tests/fixtures/notas/`, sem dado pessoal) | pendente | dono |
 | V16 | — | **Editor de blocos**: decidido em 25/11 (D368), agora é a R1 da reforma de usabilidade 2 | ver UX2 | — |
 | V16 | CL1, ED5 (o que reprovou) | Colaboração ao vivo; abrir 5.000 blocos e digitar com 20 mil palavras ainda acima do orçamento | parcial | o resto do V16 feito; o editor de blocos é opcional (D345); medir no Moto E14 |
