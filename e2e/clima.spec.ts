@@ -34,6 +34,13 @@ test('clima: escolher a cidade, ver o painel e a folha', async ({ page }, testIn
   await expect(page.getByRole('link', { name: 'Dados: Open-Meteo.com' })).toBeVisible();
   await expect(shown(page, 'chance de chuva 80% · 12,4 mm').first()).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('folha.png'), fullPage: true });
+
+  // Sem internet: a última previsão continua, apagada e com a idade, sem erro
+  await page.context().setOffline(true);
+  await expect(shown(page, /^atualizado há \d+ (min|h)$/).first()).toBeVisible();
+  await expect(shown(page, 'Próximos 16 dias')).toBeVisible();
+  await expect(shown(page, 'Previsão indisponível agora.')).toHaveCount(0);
+  await page.context().setOffline(false);
 });
 
 test('clima: "Agora não" some para sempre e nada de clima sem cidade', async ({

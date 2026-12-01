@@ -58,7 +58,7 @@ export function WeatherBadge({
       accessibilityLabel={label}
       className={cn(
         'flex-row items-center gap-1',
-        rain && 'px-1.5 rounded border border-line bg-wash',
+        rain && 'px-2 rounded border border-line bg-wash',
         day.far && 'opacity-60',
       )}
     >
@@ -152,7 +152,7 @@ export function WeatherDayStrip({
               })}${rain ? `. ${t('weather.rainLikely')}` : ''}`}
               onPress={() => onPick(d.date)}
               className={cn(
-                'gap-0.5 min-h-11 min-w-16 items-center rounded px-2 py-1 md:min-h-9',
+                'gap-1 min-h-11 min-w-16 items-center rounded px-2 py-1 md:min-h-9',
                 selected ? 'bg-accent-soft' : 'bg-wash hover:bg-line',
                 disabled && 'opacity-40',
               )}

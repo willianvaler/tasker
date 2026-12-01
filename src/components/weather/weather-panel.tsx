@@ -90,7 +90,7 @@ export function WeatherPanel({ variant }: { variant: 'line' | 'card' }) {
       <View className="flex-row flex-wrap items-center gap-x-3 gap-y-1">
         <View className="flex-row items-center gap-2">
           <WeatherIcon cond={data.current.cond} isDay={data.current.is_day} size={24} decorative />
-          <Text className="text-2xl text-ink">{current}</Text>
+          <Text className="text-xl text-ink">{current}</Text>
         </View>
         <View className="min-w-0 flex-1">
           <Text className="text-sm text-ink" numberOfLines={1}>
@@ -114,7 +114,7 @@ export function WeatherPanel({ variant }: { variant: 'line' | 'card' }) {
       {hours.length > 0 && (
         <View className="flex-row justify-between gap-1">
           {hours.map((h) => (
-            <View key={h.time} className="gap-0.5 min-w-10 items-center">
+            <View key={h.time} className="gap-1 min-w-10 items-center">
               <Text className="text-xs text-ink-muted">{h.time.slice(11, 13)}h</Text>
               <WeatherIcon cond={h.cond} isDay={h.is_day} />
               <Text className="text-xs text-ink">{tempLabel(h.t, units)}</Text>

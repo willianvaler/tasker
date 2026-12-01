@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, Text as RNText, View } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
 
 import { SectionLabel } from '@/components/ui/section-label';
 import { Text } from '@/components/ui/text';
@@ -40,7 +40,7 @@ export function WeatherDetail() {
   const hours = data ? nextHours(data.hourly, placeNow(prefs.place.tz, now), 48) : [];
 
   return (
-    <View className={cn('gap-5 p-4', age.old && 'opacity-80')}>
+    <View className={cn('gap-6 p-4', age.old && 'opacity-80')}>
       <Text className="text-sm text-ink-muted">{placeLabel(prefs.place)}</Text>
       {!data && (
         <Text className="text-sm text-ink-muted">
@@ -56,7 +56,7 @@ export function WeatherDetail() {
               {hours.map((h) => (
                 <View
                   key={h.time}
-                  className="gap-0.5 min-w-11 items-center"
+                  className="gap-1 min-w-11 items-center"
                   accessible
                   accessibilityLabel={`${h.time.slice(11, 16)}: ${condLabel(h.cond)}, ${tempLabel(h.t, units)}${
                     h.pop != null ? `, ${t('weather.rainChance', { pop: h.pop })}` : ''
@@ -128,13 +128,13 @@ export function WeatherDetail() {
       <View className="gap-1 border-t border-line pt-3">
         <Text className="text-xs text-ink-muted">
           {t('weather.footer')}{' '}
-          <RNText
+          <Text
             accessibilityRole="link"
             className="text-xs text-ink underline"
             onPress={() => void Linking.openURL(OPEN_METEO)}
           >
             {t('weather.source')}
-          </RNText>
+          </Text>
         </Text>
         <Text className="text-xs text-ink-muted">{t('weather.geonames')}</Text>
         {age.label && (
