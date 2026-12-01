@@ -7,7 +7,7 @@ import {
   type PlaceResult,
   roundGrid,
 } from '../../supabase/functions/_shared/weather';
-import { tr } from './i18n-ref';
+import { currentLocale, tr } from './i18n-ref';
 
 export type { Cond, Day, ForecastResponse, PlaceResult };
 
@@ -100,6 +100,11 @@ export function temp(c: number | null | undefined, units: WeatherUnits): number 
   const v = units === 'f' ? (c * 9) / 5 + 32 : c;
   const r = Math.round(v);
   return r === 0 ? 0 : r;
+}
+
+/** Milímetros no formato do idioma ("12,4" em pt-BR e es, "12.4" em en). */
+export function mmNumber(mm: number) {
+  return new Intl.NumberFormat(currentLocale(), { maximumFractionDigits: 1 }).format(mm);
 }
 
 /** "24°" ou "—". */

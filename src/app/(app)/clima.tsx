@@ -7,11 +7,12 @@ import { IconButton } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { CityPicker } from '@/components/weather/city-picker';
+import { WeatherDetail } from '@/components/weather/weather-detail';
 import { useUpdateWeatherPrefs, useWeatherPrefs } from '@/lib/queries/weather';
 import { placeFromResult } from '@/lib/weather';
 
-// Clima (ESCOPO_V18): abre por cima, como o painel da tarefa. `?cidade=1` (ou sem cidade
-// escolhida) mostra a busca de cidade (WX2).
+// Clima (ESCOPO_V18): abre por cima, como o painel da tarefa. A previsão (WX3); com `?cidade=1`
+// (ou sem cidade escolhida), a busca de cidade (WX2).
 
 const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
@@ -45,6 +46,7 @@ export default function WeatherScreen() {
           <Text className="text-xs text-ink-muted">{t('weather.geonames')}</Text>
         </View>
       )}
+      {!picking && <WeatherDetail />}
     </Sheet>
   );
 }

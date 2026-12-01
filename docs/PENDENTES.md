@@ -52,7 +52,7 @@ Fora do fechamento: AC7.4 (desligado por padrão, e o resto vai com o V7), AC12.
 | V15 | CT5 | Testar duas receitas do guia em apps reais (Automate e Rotinas da Samsung ou MacroDroid), roteiro em `docs/TESTES_MANUAIS_V15.md` | parcial | aparelho do dono |
 | V15 | CT0 (e CT1 a CT3, CP3) | Spike de contexto no aparelho: geofence, Wi-Fi, bateria, widgets, orçamento de bateria | pendente | aparelho do dono |
 | V15 | V15-14 | Confirmar a API pública com tokens (IG2, IG3, IG1-B): muda o V11 §9. A IA (V15-16) foi respondida: Gemini do servidor, nada local (D363) | pendente | dono |
-| **V18** | WX3 a WX6 | Clima: painel na Hoje, previsão ao planejar, Ajuda e privacidade, testes. WX0, WX1 (função `weather`, cache, orçamento, portão com o S2 corrigido) e WX2 (cidade e preferências) feitos em 01/12 (D393 a D395) | em andamento | — |
+| **V18** | WX4 a WX6 | Clima: previsão ao planejar, Ajuda e privacidade, testes. WX0, WX1 (função `weather`, cache, orçamento, portão com o S2 corrigido), WX2 (cidade e preferências) e WX3 (painel e folha) feitos em 01/12 (D393 a D396) | em andamento | — |
 | V18 | WX0 (item 6) | Comparar a previsão por 7 dias com o app de clima que o dono já usa, na cidade dele | pendente | dono |
 | **V16** | ED1 | Mandar o corpus de anotações reais (`tests/fixtures/notas/`, sem dado pessoal) | pendente | dono |
 | V16 | — | **Editor de blocos**: decidido em 25/11 (D368), agora é a R1 da reforma de usabilidade 2 | ver UX2 | — |

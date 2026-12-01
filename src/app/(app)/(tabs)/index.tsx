@@ -21,6 +21,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { SectionLabel } from '@/components/ui/section-label';
 import { Text } from '@/components/ui/text';
 import { WeatherInvite } from '@/components/weather/weather-invite';
+import { WeatherPanel } from '@/components/weather/weather-panel';
 import { cn } from '@/lib/cn';
 import { formatShortDate } from '@/lib/parser/dates';
 import { useToday } from '@/lib/queries/profile';
@@ -133,9 +134,11 @@ export default function TodayScreen() {
               </>
             }
           />
-          <ReviewPrompt />
-          {/* Clima (V18, WX2): o convite para escolher a cidade, uma vez só */}
+          {/* Clima (V18): no celular, uma linha entre o cabeçalho e as tarefas (em tela larga, um
+              cartão na coluna da direita); antes da cidade, o convite (uma vez só) */}
+          {!wide && <WeatherPanel variant="line" />}
           <WeatherInvite />
+          <ReviewPrompt />
           {/* Sem Meu dia, a sugestão seria só a primeira linha da lista: não repete (A4) */}
           <NextActionCard tasks={[...overdue, ...dueToday]} today={today} onlyWithMyDay />
           <QuickAdd
@@ -192,7 +195,8 @@ export default function TodayScreen() {
       {wide ? (
         <View className="flex-1 flex-row gap-12">
           {list}
-          <View className="w-80 pt-12">
+          <View className="w-80 gap-4 pt-12">
+            <WeatherPanel variant="card" />
             <HeroPanel />
           </View>
         </View>

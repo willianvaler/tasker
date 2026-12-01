@@ -23,7 +23,11 @@ export function WeatherInvite() {
   // Só com o perfil carregado (senão piscaria para quem já escolheu) e com conexão (a busca pede)
   if (!profile.data || !online || prefs.place || prefs.dismissed) return null;
   return (
-    <View className="gap-2 rounded border border-line bg-surface p-3">
+    <View
+      role="group"
+      aria-label={t('weather.inviteTitle')}
+      className="gap-2 rounded border border-line bg-surface p-3"
+    >
       <View className="flex-row items-center gap-2">
         <Icon icon={CloudSun} tone="ink-muted" />
         <Text className="flex-1 text-sm font-semibold text-ink">{t('weather.inviteTitle')}</Text>
