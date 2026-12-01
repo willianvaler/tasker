@@ -84,3 +84,13 @@ URL: http://www.d-project.com/
 Licensed under the MIT license:
   http://www.opensource.org/licenses/mit-license.php
 ```
+
+## Previsão do tempo e busca de cidade (ESCOPO_V18, Edge Function `weather`)
+
+### Open-Meteo
+
+<https://open-meteo.com/> — previsão do tempo pela API pública (uso gratuito, não comercial; ver o V18-2 no `docs/PENDENTES.md` antes de cobrar plano ou exibir anúncio). Dados sob a licença **Creative Commons Attribution 4.0 International (CC-BY 4.0)**, <https://creativecommons.org/licenses/by/4.0/>. A atribuição aparece no rodapé da previsão ("Dados: Open-Meteo.com", com link) e no artigo `30-clima` da Ajuda.
+
+### GeoNames
+
+<https://www.geonames.org/> — a busca de cidade do Open-Meteo (Geocoding API) usa os dados do GeoNames, sob a licença **CC-BY 4.0**. A atribuição aparece na busca de cidade e na previsão ("Busca de cidade: GeoNames") e na Ajuda.
