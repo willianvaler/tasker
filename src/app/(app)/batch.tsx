@@ -344,7 +344,7 @@ function PreviewRow({
             </Text>
           </Pressable>
         )}
-        <TaskMeta task={asTask} today={today} />
+        <TaskMeta task={asTask} today={today} weather="always" />
         <MentionChips mentions={mentions} onChoose={onChoose} />
         {prereqs.length > 0 && (
           <View className="flex-row flex-wrap gap-2">

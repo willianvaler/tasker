@@ -7,6 +7,7 @@ import { Platform, TextInput, View } from 'react-native';
 
 import { IconButton } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { QuickAddWeather } from '@/components/weather/weather-badge';
 import { Text, textClass } from '@/components/ui/text';
 import { setBatchDraft } from '@/lib/batch-draft';
 import { looksLikeBatch } from '@/lib/parser/batch';
@@ -247,6 +248,8 @@ export function QuickAdd({
         )}
       </View>
       {autocomplete.list}
+      {/* Clima (V18, WX4): "amanhã", "sexta"… já mostram a previsão do dia */}
+      {!habit && <QuickAddWeather text={text} />}
     </View>
   );
 }

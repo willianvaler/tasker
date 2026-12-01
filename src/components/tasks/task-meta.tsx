@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
+import { TaskWeather } from '@/components/weather/weather-badge';
 import { cn } from '@/lib/cn';
 import { formatDueDate } from '@/lib/parser/dates';
 import type { Task } from '@/lib/queries/tasks';
@@ -21,6 +22,7 @@ export function TaskMeta({
   subtasks,
   pageLabel,
   hideRecurrence,
+  weather = 'row',
 }: {
   task: Pick<Task, 'due_date' | 'priority' | 'labels' | 'status' | 'recurrence' | 'meta'> &
     Partial<Pick<Task, 'due_time' | 'remind_before' | 'visibility'>>;
@@ -29,6 +31,8 @@ export function TaskMeta({
   pageLabel?: string;
   /** Nos hábitos a recorrência já aparece de outro jeito */
   hideRecurrence?: boolean;
+  /** Clima (V18, WX4): `row` segue a regra da linha; `always` mostra sempre (prévia do lote) */
+  weather?: 'row' | 'always';
 }) {
   const { t } = useTranslation();
   const recurrence = hideRecurrence ? '' : recurrenceLabel(asRecurrence(task.recurrence));
@@ -51,6 +55,7 @@ export function TaskMeta({
         {task.due_time ? ` ${shortTime(task.due_time)}` : ''}
       </Text>
     ),
+    task.due_date && <TaskWeather key="weather" task={task} mode={weather} />,
     task.due_date && task.due_time && task.remind_before != null && (
       <View key="reminder" accessible accessibilityLabel={t('task.reminderOn')}>
         <Icon icon={Bell} size={16} tone="ink-muted" />

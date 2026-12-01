@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-import { shown, signUp } from './helpers';
+import { type Page } from '@playwright/test';
+
+import { openTab, shown, signUp } from './helpers';
 
 // ESCOPO_V18 (clima), com WEATHER_PROVIDER=fake no supabase/functions/.env: a previsão é sempre a
 // mesma (amanhã 80% de chuva, 16 dias a partir de hoje).
@@ -52,4 +54,63 @@ test('clima: "Agora não" some para sempre e nada de clima sem cidade', async ({
   await expect(page.getByRole('heading', { name: 'Hoje' }).first()).toBeVisible();
   await expect(shown(page, 'Ver o tempo aqui?')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Previsão do tempo em/ })).toHaveCount(0);
+});
+
+async function chooseCity(page: Page) {
+  await page
+    .getByRole('group', { name: 'Ver o tempo aqui?' })
+    .getByRole('button', { name: 'Escolher cidade' })
+    .click();
+  await page.getByRole('textbox', { name: 'Cidade' }).fill('pelotas');
+  const saved = page.waitForResponse(
+    (r) => r.url().includes('/rest/v1/profiles') && r.request().method() === 'PATCH',
+  );
+  await page.getByRole('button', { name: 'Pelotas, Rio Grande do Sul, Brasil' }).click();
+  await saved;
+}
+
+// WX4: amanhã (modo fake) tem 80% de chuva
+const TOMORROW = /^Previsão: chuva, mín 17°, máx 23°, chance de chuva 80%/;
+
+test('clima: previsão ao planejar e "chuva provável" só ao ar livre', async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(120_000);
+  await signUp(page, testInfo);
+  await chooseCity(page);
+  await openTab(page, 'Caixa de entrada');
+  const stamp = `${testInfo.project.name} ${Date.now()}`;
+  const outdoor = `Churrasco ${stamp}`;
+  const plain = `Mercado ${stamp}`;
+  const input = page.getByRole('textbox', { name: 'Nova tarefa' });
+
+  // Captura: "amanhã" já mostra a previsão do dia
+  await input.fill(`${outdoor} amanhã`);
+  await expect(page.getByLabel(TOMORROW)).toBeVisible();
+  await input.press('Enter');
+  await input.fill(`${plain} amanhã`);
+  await input.press('Enter');
+  await expect(page.getByRole('button', { name: `Detalhes de ${plain}` })).toBeVisible();
+  // Tarefa comum: nada na linha
+  await expect(page.getByLabel(TOMORROW)).toHaveCount(0);
+
+  // Painel: os 7 dias com a previsão, e "Ao ar livre"
+  await page.getByRole('button', { name: `Detalhes de ${outdoor}` }).click();
+  await expect(page.getByRole('group', { name: 'Previsão para o dia' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Amanhã: Previsão: chuva/ })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  const saved = page.waitForResponse(
+    (r) => r.url().includes('/rest/v1/tasks') && r.request().method() === 'PATCH',
+  );
+  await page.getByRole('switch', { name: 'Ao ar livre' }).click();
+  await saved;
+  await expect(page.getByLabel(/chance de chuva 80%\. chuva provável/).first()).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('painel.png') });
+  await page.keyboard.press('Escape');
+
+  // Linha: só a ao ar livre mostra, com "chuva provável" (sem vermelho: o texto é o neutro)
+  await expect(page.getByLabel(/chance de chuva 80%\. chuva provável/)).toHaveCount(1);
+  await page.screenshot({ path: testInfo.outputPath('linhas.png') });
 });

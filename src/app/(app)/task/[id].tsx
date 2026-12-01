@@ -21,6 +21,10 @@ import { ApprovalEditor } from '@/components/tasks/assignee-chips';
 import { TaskTime } from '@/components/tasks/task-time';
 import { useToggleWithUndo } from '@/components/tasks/task-row';
 import { Text, textClass } from '@/components/ui/text';
+import { ToggleRow } from '@/components/ui/toggle-row';
+import { DateWeather, WeatherDayStrip } from '@/components/weather/weather-badge';
+import { useWeatherPrefs } from '@/lib/queries/weather';
+import { isOutdoor, weatherActive, withOutdoor } from '@/lib/weather';
 import type { Json } from '@/lib/db';
 import { asRecurrence } from '@/lib/recurrence';
 import { showInWorkout, usedExtras, type WorkoutExtra } from '@/lib/gym/fields';
@@ -167,6 +171,8 @@ function TaskDetails({ task }: { task: Task }) {
   const [adding, setAdding, closeAdding] = useDialog<true>();
   // Colaborador: só mexe no que criou ou no que é dele (o resto fica só de leitura)
   const writable = useCanWrite(task.folder_id) && allowed.edit;
+  // Clima (V18): "Ao ar livre" só aparece com o clima ligado
+  const weatherOn = weatherActive(useWeatherPrefs());
   const tree = useTree();
   const update = useUpdateTask();
   const remove = useDeleteTask();
@@ -478,10 +484,29 @@ function TaskDetails({ task }: { task: Task }) {
                 onPress={() => save({ due_date: null })}
               />
             </View>
+            {/* Clima (V18, WX4): os próximos 7 dias com a previsão, tocar escolhe a data */}
+            <WeatherDayStrip
+              value={task.due_date}
+              outdoor={isOutdoor(task.meta)}
+              disabled={!writable}
+              onPick={(due_date) => save({ due_date })}
+            />
             {task.due_date && (
-              <Text className="font-mono text-xs text-ink-muted">
-                {t('taskDetail.dueOn', { date: formatDueDate(task.due_date, today) })}
-              </Text>
+              <View className="flex-row flex-wrap items-center gap-x-3 gap-y-1">
+                <Text className="font-mono text-xs text-ink-muted">
+                  {t('taskDetail.dueOn', { date: formatDueDate(task.due_date, today) })}
+                </Text>
+                <DateWeather date={task.due_date} outdoor={isOutdoor(task.meta)} />
+              </View>
+            )}
+            {weatherOn && (
+              <ToggleRow
+                title={t('weather.outdoor')}
+                hint={t('weather.outdoorHint')}
+                value={isOutdoor(task.meta)}
+                disabled={!writable}
+                onChange={(on) => save({ meta: withOutdoor(task.meta, on) as Json })}
+              />
             )}
             {parent?.due_date && dueAfterParent(task.due_date, parent.due_date) && (
               <Text className="text-xs text-warn">
